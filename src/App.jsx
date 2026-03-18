@@ -39,10 +39,10 @@ const styles = `
     color: var(--text);
     font-family: var(--font-display);
     overflow-x: hidden;
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%2300ffe7' opacity='0.9'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%2300ffe7' stroke-width='1' opacity='0.5'/%3E%3Cline x1='12' y1='2' x2='12' y2='6' stroke='%2300ffe7' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='12' y1='18' x2='12' y2='22' stroke='%2300ffe7' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='2' y1='12' x2='6' y2='12' stroke='%2300ffe7' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='18' y1='12' x2='22' y2='12' stroke='%2300ffe7' stroke-width='1.5' opacity='0.7'/%3E%3C/svg%3E") 12 12, crosshair;
+    cursor: default;
   }
 
-  a, button, [role="button"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6' fill='%23ff2d78' opacity='0.9'/%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%23ff2d78' stroke-width='1.2' opacity='0.5'/%3E%3Cline x1='12' y1='1' x2='12' y2='5' stroke='%23ff2d78' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='12' y1='19' x2='12' y2='23' stroke='%23ff2d78' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='1' y1='12' x2='5' y2='12' stroke='%23ff2d78' stroke-width='1.5' opacity='0.7'/%3E%3Cline x1='19' y1='12' x2='23' y2='12' stroke='%23ff2d78' stroke-width='1.5' opacity='0.7'/%3E%3C/svg%3E") 12 12, pointer; }
+  a, button, [role="button"] { cursor: pointer; }
 
   /* CUSTOM CURSOR (hidden) */
   .cursor-dot, .cursor-ring { display: none; }
@@ -828,7 +828,7 @@ const CERTIFICATIONS = [
     issuer: "ISRO / IIRS, Dehradun",
     date: "Issued: Dec 2023  |  Duration: 28 Nov - 11 Dec 2023  |  15 Hours",
     tags: ["Cyber Security", "Geo-data", "ISRO"],
-    img: CERT_IMG_1, link: "#",
+    img: CERT_IMG_1, link: "https://drive.google.com/file/d/107navbiLhJFyzMM3n0jW2d4S3PoTwpM3/view",
   },
   {
     num: "C02",
@@ -836,7 +836,7 @@ const CERTIFICATIONS = [
     issuer: "CSE Pathshala",
     date: "Issued: 11 Aug 2025  |  Cert No: CP-20250607-RCPL-008",
     tags: ["C Programming", "Live Training", "35+ Hours"],
-    img: CERT_IMG_2, link: "#",
+    img: CERT_IMG_2, link: "https://drive.google.com/file/d/1WrTt-hZVu7Br5l0QWsX5ToEJuueVN4VI/view",  
   },
   {
     num: "C03",
@@ -844,7 +844,7 @@ const CERTIFICATIONS = [
     issuer: "LPU / iamneo",
     date: "Issued: 05 Dec 2024  |  Duration: Aug - Dec 2024  |  72 Hours",
     tags: ["DSA", "Algorithms", "72 Hours"],
-    img: CERT_IMG_3, link: "#",
+    img: CERT_IMG_3, link: "https://drive.google.com/file/d/1nyT_sJrNlvG3btbmSKeY5zyU7OvoXjTI/view", 
   },
 ];
 
@@ -854,6 +854,7 @@ const PROJECTS = [
     desc: "Full-stack e-commerce platform with AI-powered product recommendations, real-time inventory, and seamless checkout. Handles 10k+ concurrent users.",
     tags: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "AWS"],
     featured: true, img: PROJ_IMG_1,
+    
   },
   {
     num: "002", title: "DevSync — Real-time Collaboration IDE",
@@ -1267,10 +1268,54 @@ export default function Portfolio() {
   const typing = useTypingEffect(TYPING_STRINGS);
   useReveal();
   const { dot, ring } = useCursor();
+  const [previewImg, setPreviewImg] = useState(null);
 
   return (
     <>
       <style>{styles}</style>
+
+      {/* CERTIFICATE IMAGE PREVIEW MODAL */}
+      {previewImg && (
+        <div
+          onClick={() => setPreviewImg(null)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 9999,
+            background: "rgba(0,0,0,0.92)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            cursor: "zoom-out",
+            backdropFilter: "blur(6px)",
+          }}
+        >
+          <div
+            style={{ position: "relative", display: "inline-block" }}
+            onClick={e => e.stopPropagation()}
+          >
+            <img
+              src={previewImg}
+              alt="Certificate Preview"
+              style={{
+                maxWidth: "90vw", maxHeight: "88vh",
+                borderRadius: "6px",
+                border: "2px solid rgba(255,45,120,0.55)",
+                boxShadow: "0 0 80px rgba(255,45,120,0.3), 0 0 160px rgba(0,255,231,0.15)",
+                display: "block",
+              }}
+            />
+            <button
+              onClick={() => setPreviewImg(null)}
+              style={{
+                position: "absolute", top: -18, right: -18,
+                width: 36, height: 36,
+                background: "var(--neon2)", border: "none", borderRadius: "50%",
+                color: "#000", fontSize: "1.1rem", fontWeight: 700,
+                cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                boxShadow: "0 0 20px rgba(255,45,120,0.5)",
+                lineHeight: 1,
+              }}
+            >✕</button>
+          </div>
+        </div>
+      )}
       <div className="cursor-dot" ref={dot} />
       <div className="cursor-ring" ref={ring} />
       <div className="noise" />
@@ -1430,9 +1475,14 @@ export default function Portfolio() {
         <div className="cert-grid">
           {CERTIFICATIONS.map((c, i) => (
             <div className="cert-card reveal" key={c.num} style={{ transitionDelay: `${i * 0.1}s` }}>
-              <div className="cert-preview">
+              <div
+                className="cert-preview"
+                onClick={() => setPreviewImg(c.img)}
+                style={{ cursor: "zoom-in" }}
+              >
                 <img src={c.img} alt={c.title} />
                 <div className="cert-preview-overlay" />
+
               </div>
               <div className="cert-card-content">
                 <div className="cert-issuer">{c.issuer}</div>
